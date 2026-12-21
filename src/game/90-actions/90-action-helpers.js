@@ -53,7 +53,8 @@ function chWhy(l,o,u){const O=OPT[o];{const c=[l.a,l.b].find(c=>!S.pops[c]&&osOn
   if(optRw()){const f=ghzFree(l,u),w=optGhz(o,l),mw=mntWhy(l,o);if(mw)return mw;if(f>=0&&pwrFull(l,u))return tr('action_helpers.pair_at_its_power_limit');if(f<w||!ghzFit(l,o,u))return f<0?tr('action_helpers.over_budget_since_the_optical_rework'):tr('action_helpers.no_room_for_its_ghz',{sys:DF_SYS[l.sys].n,free:Math.max(0,f).toLocaleString(),w:w.toLocaleString()});}
   else if((l.ch||[]).length+soldSlots(l,u)>=chMax(l))return soldSlots(l,u)?tr('action_helpers.sys_is_full_max_channels_sold',{sys:DF_SYS[l.sys].n,max:chMax(l),sold:soldSlots(l,u)}):tr('action_helpers.sys_is_full_max_channels',{sys:DF_SYS[l.sys].n,max:chMax(l)});
   for(const c of [l.a,l.b]){const p=S.pops[c];if(p&&RG[p.rgen||0].cls<O.rg)return tr('action_helpers.needs_routers_with_pn_ports_or',{pn:RG[mainRG(O.rg)].pn,city:CITY[c].name});}return '';}
-function bbCost(c){return 15000+CITY[c].P*20;}
+// Homes passed set the price, not how much each home downloads (cPop()).
+function bbCost(c){return 15000+Math.round(cPop(CITY[c]))*20;}
 /* A click that changes nothing routing reads (the log, offers, cash, names, settings…) keeps the routing it has:
    compute() gives the same R again for the same state (tests/route-cache.slow.test.js), so it is skipped. The key is the save
    without the fields routing never reads (tests/route-skip checks each one); any other change routes again. */

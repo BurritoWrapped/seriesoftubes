@@ -395,7 +395,7 @@ test('scenarios: rules apply, goals complete, deadlines fail, seeds repeat', () 
 
 test('completing a scenario records it and unlocks a badge', () => {
   const { ev, errors } = load();
-  ev("localStorage.removeItem('sot-scn');ACT.startScn({id:'spat'});R.reach=1;R.served=200;scnTick(10)");
+  ev("localStorage.removeItem('sot-scn');ACT.startScn({id:'spat'});R.reach=1;R.served=400;scnTick(10)");
   assert.equal(ev("S.scn.done"), 10);
   assert.ok(ev("!!JSON.parse(localStorage.getItem('sot-scn')).spat"));
   ev("checkBadges()");

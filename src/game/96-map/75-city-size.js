@@ -1,8 +1,8 @@
 /* City size: a city's icon says how many eyeballs live there, in five steps from an outpost to a megacity.
-   P is the city's eyeball demand (about 40G per million people), so it stands in for population.
-   Zoomed out the dots grow with it; zoomed in the skyline does. Crowded cities give way to bigger ones. */
+   It follows people, not traffic: cPop() is P divided back by its country's demand per person (CC_DEM), so a size
+   means the same crowd everywhere. Zoomed out the dots grow with it; zoomed in the skyline does. Crowded cities give way to bigger ones. */
 const CTIER_AT=[15,100,350,800],ctier=P=>{let t=0;while(t<4&&P>=CTIER_AT[t])t++;return t;};
-const CTIER=new Map(CITIES.map(C=>[C.id,ctier(C.P)])),cTier=id=>{const t=CTIER.get(id);return t===undefined?ctier((CITY[id]||{}).P||0):t;};
+const CTIER=new Map(CITIES.map(C=>[C.id,ctier(cPop(C))])),cTier=id=>{const t=CTIER.get(id);return t===undefined?ctier(CITY[id]?cPop(CITY[id]):0):t;};
 // Near view: each tier's skyline, one [x, height, colour] per 10 px wide building, and a gentle extra scale on top.
 const SKY=[
   [[-5,7,'#FFFFFF']],
@@ -29,7 +29,7 @@ function cityRoom(vis,sc){
   const sel=UI.sel&&UI.sel.type==='city'?UI.sel.id:null,pz=pzOn();
   const pr=v=>{const id=v.C.id;return id===sel||UI.hover===id?0:S.pops[id]?1:CM.off.has(id)||CM.inc.has(id)||(pz&&pzKind(id)&&pzKind(id)!=='off')?2:3;};
   for(const v of vis)v.pr=pr(v);
-  const ord=vis.slice().sort((a,b)=>a.pr-b.pr||b.C.P-a.C.P),cell=64,grid=new Map(),at=(i,j)=>i*8192+j;
+  const ord=vis.slice().sort((a,b)=>a.pr-b.pr||cPop(b.C)-cPop(a.C)),cell=64,grid=new Map(),at=(i,j)=>i*8192+j;
   for(const v of ord){const t=cTier(v.C.id),p=S.pops[v.C.id],r=(p?22:(SKY_W[t]/2+3+(ixShown(v.C.id,p)?7:0))*CSC[t])*sc;v.r=r;v.dem=false;
     const i0=Math.floor(v.sx/cell),j0=Math.floor(v.sy/cell);let clash=false;
     if(v.pr>2)for(let i=i0-2;i<=i0+2&&!clash;i++)for(let j=j0-2;j<=j0+2&&!clash;j++){const L=grid.get(at(i,j));if(L)for(const q of L)if(Math.hypot(q.sx-v.sx,(q.sy-v.sy)*CROOM_Y)<q.r+r){clash=true;break;}}

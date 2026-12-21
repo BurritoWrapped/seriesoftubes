@@ -7787,7 +7787,7 @@
 "scenario_progress.your_score_score":"Your score: {score}",
 "scenarios.1_6t_on_every_hop_from":"1.6T on every hop from Miami to Madrid and from Lisbon to Lagos, and 100 Gbps served",
 "scenarios.90_days_in_a_row_with":"90 days in a row with 99.5% of demand served",
-"scenarios.99_reach_and_150_gbps_served":"99% reach and 150 Gbps served",
+"scenarios.99_reach_and_375_gbps_served":"99% reach and 375 Gbps served",
 "scenarios.a_path_from_cape_town_to_cairo_lagos":"A path from Cape Town to Cairo, Lagos and Nairobi on your network too, and 150 Gbps served",
 "scenarios.a_path_from_los_angeles_to":"A path from Los Angeles to Sydney with 1.6T on every hop, a path from Los Angeles to Tokyo, and 150 Gbps served",
 "scenarios.a_path_from_marseille_to_singapore":"A path from Marseille to Singapore, and 80 Gbps between Asia and the rest of your network for 30 days in a row",

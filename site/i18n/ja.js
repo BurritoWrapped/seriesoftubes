@@ -7789,7 +7789,7 @@
 "scenario_progress.your_score_score":"スコア：{score}",
 "scenarios.1_6t_on_every_hop_from":"マイアミからマドリード、リスボンからラゴスまで全ホップ1.6T、かつ100 Gbpsを配信",
 "scenarios.90_days_in_a_row_with":"90日連続で需要の99.5%を配信",
-"scenarios.99_reach_and_150_gbps_served":"到達率99%、150 Gbpsを配信",
+"scenarios.99_reach_and_375_gbps_served":"到達率99%、375 Gbpsを配信",
 "scenarios.a_path_from_cape_town_to_cairo_lagos":"ケープタウンからカイロ、ラゴス、ナイロビへの経路も自社ネットワーク上に持ち、150 Gbpsを配信",
 "scenarios.a_path_from_los_angeles_to":"ロサンゼルスからシドニーまで全ホップ1.6Tの経路、ロサンゼルスから東京への経路、そして150 Gbpsを配信",
 "scenarios.a_path_from_marseille_to_singapore":"マルセイユからシンガポールへの経路を持ち、アジアとネットワークの他の部分の間で30日連続80 Gbps",

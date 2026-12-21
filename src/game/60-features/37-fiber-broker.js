@@ -17,9 +17,12 @@ function brSold(a,b){const k=edgeKey({a,b});let n=0;const ls=new Set(S.links.fil
 const brFree=l=>Math.max(0,brMarket(l.a,l.b)-brSold(l.a,l.b));
 /* What a carrier pays for one alien wave (#203): a share of what the fiber itself costs a month (lease plus amplifiers),
    since a buyer would not pay more than leasing and lighting it. Each wave sold between the two cities makes the next
-   one cheaper, down to 40% of the first once the route's market is full: a full route earns a few times its lease. */
-const WW_SHARE=0.3,WW_FALL=0.6;
-function wwRate(l,n,cut=1){const F=dfLeaseMo(l.km)+ampCount(l.km)*AMP_MO,M=brMarket(l.a,l.b),s=brSold(l.a,l.b);let r=0;
-  for(let i=0;i<n;i++)r+=F*WW_SHARE*(1-WW_FALL*Math.min(1,(s+i)/M));return Math.round(r*cut*wwOpenX(l));}
+   one cheaper, down to 40% of the first once the route's market is full: a full route earns a few times its lease.
+   A route busier than WW_BIG waves (London-New York before demand followed use per person, CC_DEM) has more sellers
+   fighting over it: each wave starts lower, by the square root of how much bigger it is, so the route earns more in
+   all but stays a few times its lease however big the market gets. Routes up to WW_BIG are priced as before. */
+const WW_SHARE=0.3,WW_FALL=0.6,WW_BIG=27,wwShare=M=>WW_SHARE*Math.sqrt(WW_BIG/Math.max(WW_BIG,M));
+function wwRate(l,n,cut=1){const F=dfLeaseMo(l.km)+ampCount(l.km)*AMP_MO,M=brMarket(l.a,l.b),s=brSold(l.a,l.b),sh=wwShare(M);let r=0;
+  for(let i=0;i<n;i++)r+=F*sh*(1-WW_FALL*Math.min(1,(s+i)/M));return Math.round(r*cut*wwOpenX(l));}
 // The listings sell in the capacity market now (cmDay(), 37-fiber-market.js), with prices and demand that move.
 const brTick=()=>cmDay(S.day);

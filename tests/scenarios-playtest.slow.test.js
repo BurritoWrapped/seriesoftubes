@@ -11,7 +11,8 @@ const { lit } = require('../scripts/lib/js-literal');
 const HIRE = ['hire', ['transit', 'routers', 'repair', 'sales', 'ix']];
 const home = (c) => [['bb', c], ['tr', c, 1], ['ix', c]];
 const GN_H = ['hire', ['transit', 'routers', 'repair', 'sales', 'ix', 'caches', 'pni']];
-const GN_REF = [['bb', 'icn'], ['ix', 'icn'], ['tr', 'icn', 1], ['pni', 'icn', 'ktt', 0], GN_H, ['served', 120], ['link', 'icn', 'tok', 1], ['tr', 'tok', 1], ['ix', 'tok'], ['last', 'icn'], ['pop', 'hkg']];
+// Seoul asks almost four times what it did (CC_DEM), so the haul out grows with it: a second wave to Tokyo and one to Hong Kong.
+const GN_REF = [['bb', 'icn'], ['ix', 'icn'], ['tr', 'icn', 1], ['pni', 'icn', 'ktt', 0], GN_H, ['served', 120], ['link', 'icn', 'tok', 1], ['tr', 'tok', 1], ['ix', 'tok'], ['last', 'icn'], ['pop', 'hkg'], ['ix', 'hkg'], ['link', 'icn', 'hkg', 1], ['tr', 'hkg', 1], ['link', 'icn', 'tok', 1]];
 // ref: the reference plan; win: [earliest, latest] day it may win on; cheese: the shortcut, and `by`, the day before
 // which it must not win (null: never within the scenario's days).
 const PLAY = {

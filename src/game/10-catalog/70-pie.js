@@ -70,8 +70,8 @@ function pieCoast(c){if(!isCity(c))return false;if(PIE_COAST.has(c))return PIE_C
   const ok=!!C.beach||Math.sqrt(m)*111<=80;PIE_COAST.set(c,ok);return ok;}
 // Launching nearer the equator saves fuel: up to 15% off a launch, nothing above 45 degrees.
 const pieEq=c=>PIE_EQ*clamp((45-Math.abs(CITY[c].lat))/35,0,1);
-// Landing rights by market size: the eyeballs of every city in the country.
-const pieLicPrice=cc=>Math.round(clamp(PIE_LIC_MIN+CITIES.reduce((a,c)=>a+(c.cc===cc?c.P:0),0)*PIE_LIC_P,PIE_LIC_MIN,PIE_LIC_MAX)/1e6)*1e6;
+// Landing rights by market size: the people of every city in the country (cPop(), not their traffic).
+const pieLicPrice=cc=>Math.round(clamp(PIE_LIC_MIN+CITIES.reduce((a,c)=>a+(c.cc===cc?cPop(c):0),0)*PIE_LIC_P,PIE_LIC_MIN,PIE_LIC_MAX)/1e6)*1e6;
 // The feature is here: unlocked by becoming Tier 1 in a save of this version, or open gates (sandbox). Never in puzzles,
 // the Architect or scenarios.
 function pieOn(){return !!S&&!S.scn&&S.mode!=='puzzle'&&(!!S.pie||gatesOpen());}

@@ -25,10 +25,10 @@ function pieRdfSrv(c){if(!R||!R.pie)return 0;if(S.pops[c]){const d=R.cityDem[c]|
 // your terminals are, that are not up for auction or awarded already.
 function pieRdfCands(){if(!R||!R.pie||!R.pie.hubs.length)return [];const G=S.pie.gov,busy=new Set([...G.auc,...G.aw].map(x=>x.city)),o=new Set();
   for(const b of R.pie.bh)if(b.land&&S.pops[b.city]&&S.pops[b.city].bb)o.add(b.city);
-  for(const b of S.biz)if(BIZ_T[b.type].orbit&&!S.pops[b.city]&&CITY[b.city].P<=PIE_RDF_FAR)o.add(b.city);
+  for(const b of S.biz)if(BIZ_T[b.type].orbit&&!S.pops[b.city]&&cPop(CITY[b.city])<=PIE_RDF_FAR)o.add(b.city);
   return [...o].filter(c=>!busy.has(c)&&!CITY[c].cn).sort();}
 // The reserve grows with the town, up to a small one's worth: the fund is for the last mile, not for cities.
-const pieRdfAsk=c=>Math.round(PIE_RDF_MO*(1+Math.min(CITY[c].P,PIE_RDF_FAR)/PIE_RDF_P)/1e5)*1e5;
+const pieRdfAsk=c=>Math.round(PIE_RDF_MO*(1+Math.min(cPop(CITY[c]),PIE_RDF_FAR)/PIE_RDF_P)/1e5)*1e5;
 function pieRdfOpen(c){const G=S.pie.gov,a={id:uid(),city:c,ask:pieRdfAsk(c),close:S.day+PIE_RDF_DAYS,riv:+(PIE_RDF_RIV+(1-PIE_RDF_RIV)*Math.random()).toFixed(3),rv:Math.floor(Math.random()*PIE_RIVALS.length)%PIE_RIVALS.length,bid:0};
   G.auc.push(a);toast(`<b>🏛️ ${tr('pie_gov.t_auction_title')}</b><br>${tr('pie_gov.t_auction',{city:esc(CITY[c].name),mo:fmt$(a.ask),y:PIE_RDF_TERM/360,d:dateStr(a.close)})}`,'goal',[{l:tr('pie_gov.bid'),act:'pieGovOpen',args:{}}]);}
 // Bids close: the lower ask wins. Silent when you did not bid.

@@ -120,7 +120,7 @@ function fnmPaint(now){const cv=FNM.cv,m=cv&&UI.fu&&fnmOf(UI.fu.key);if(!m)retur
     g.strokeStyle='#1E2640';g.lineWidth=4;g.setLineDash([]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
     g.strokeStyle=m.col;g.lineWidth=2.5;g.setLineDash([5,4]);g.stroke();g.setLineDash([]);}
   const L=FNM.live&&FNM.live.state,tot=L?L.body.total||0:0,ph0=(now/1000*(0.5+Math.min(2,Math.log10(1+tot/1000))/2))%1;
-  FNM.pts=m.pops.map(c=>{const [x,y]=P(CITY[c].x,CITY[c].y);return {c,x,y,P:CITY[c].P||0};}).sort((a,b)=>(b.c===FNM.sel)-(a.c===FNM.sel)||b.P-a.P);
+  FNM.pts=m.pops.map(c=>{const [x,y]=P(CITY[c].x,CITY[c].y);return {c,x,y,P:cPop(CITY[c])};}).sort((a,b)=>(b.c===FNM.sel)-(a.c===FNM.sel)||b.P-a.P);
   const boxes=[],R=z>4?8:6;
   for(const q of FNM.pts.slice().reverse()){if(q.x<-20||q.x>w+20||q.y<-20||q.y>h+20)continue;
     if(tot>0&&animOn()){g.strokeStyle=m.col;g.globalAlpha=0.6*(1-ph0);g.lineWidth=2;g.beginPath();g.arc(q.x,q.y,R+2+ph0*12,0,7);g.stroke();g.globalAlpha=1;}

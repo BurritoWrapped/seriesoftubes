@@ -22,6 +22,8 @@ const YEARS = +(process.env.PIE_BALANCE_YEARS || 0);
 //   there at least 97% up) hold less than 1.3x what is sold, a new dish when every healthy dish has 16, at a well-served
 //   POP under the crust (fiber at least 98% up), cheapest landing rights first, the first eight spread out;
 // - landing rights renewed before they lapse, every orbit offer signed.
+// - the ground kept up: a POP under the crust served under 98% for two weeks gets its full waves a size up (routers first),
+//   once a week, paid from the orbit's books (the upgrade and its extra rent), since the dishes are why it matters.
 // With gov (the second test), the same player also takes government money: asks 50% in every Rural Digital Pie Fund
 // auction, takes the Ex-Im Pie Bank's loan and keeps a dish in its country (the covenant).
 // compute() runs every 30 days and whenever what the sky carries changes (coverage in 10% steps, hubs, lasers,
@@ -44,13 +46,20 @@ function sim(days, stop = false, seed = 7, gov = false) {
           if(d)ACT.pieAnt({id:d.id});else{const c=__site();if(c){if(!pieLicOk(CITY[c].cc))ACT.pieLic({cc:CITY[c].cc});ACT.pieDish({city:c});}}}}
       for(const d of P.dishes){const l=P.lic[CITY[d.city].cc];if(l&&l.state==='ok'&&l.until-S.day<5)ACT.pieLic({cc:CITY[d.city].cc});}
       for(const o of S.offers.filter(o=>BIZ_T[o.type].orbit))ACT.accept({id:o.id});
+      // The ground under the crust stays healthy: a POP under it served under 98% for two weeks gets its full waves a size up
+      // (routers first), once a week, charged to the orbit's books with the extra rent, as the dishes need it.
+      P.book.spent+=window.__upMo/30;
+      if(S.day%7===0)for(const c of Object.keys(S.pops).filter(c=>pieCovers('short',c))){if(sfOf(R,c)>=0.98){delete __hot[c];continue;}__hot[c]=(__hot[c]||0)+7;if(__hot[c]<14)continue;
+        for(const l of S.links.filter(l=>l.kind==='wave'&&(l.a===c||l.b===c)&&!linkDown(l)&&l.tier<LT.length-1&&(R.load[l.id]||0)>=capOf(l)*0.9)){const c0=S.cash,t0=l.tier,mo=t=>Math.round(waveMo(l.km,l.sub,t)*(l.mult||1));
+          for(const e of [l.a,l.b])for(let k=0;k<4&&!waveOk(l.a,l.b,t0+1);k++){const g0=S.pops[e].rgen||0;ACT.upRouter({city:e});if((S.pops[e].rgen||0)===g0)break;}
+          ACT.upLink({id:l.id,tier:t0+1});P.book.spent+=Math.max(0,c0-S.cash);if(l.tier>t0){window.__upMo+=mo(l.tier)-mo(t0);dirty=true;}}}
       if(window.__gov){const G=P.gov;for(const a of G.auc)if(a.bid!==0.5)ACT.pieBid({id:a.id,f:0.5});if(G.ex)ACT.pieExim();
         const l=pieEximLoan();if(l&&!pieEximDishOk(l)){const c=Object.keys(S.pops).filter(c=>CITY[c].cc===l.pie.cc&&pieCovers('short',c)&&!P.dishes.some(x=>x.city===c)).sort((a,b)=>sfOf(R,b)-sfOf(R,a))[0];
           if(c){if(!pieLicOk(l.pie.cc))ACT.pieLic({cc:l.pie.cc});ACT.pieDish({city:c});}}}
       const key=[pieHubs().join(),Math.round(pieCarry('short')*10),Math.round(pieCov('short')*10),pieLased('short'),P.safe,S.inc.filter(i=>PIE_INC.includes(i.type)&&i.until>S.day).map(i=>i.id).join(),Object.keys(P.spat).join(),P.gov.aw.length,P.founder.bill>S.day].join('|');if(key!==window.__key)dirty=true;window.__key=key;
       const real=compute;compute=()=>{if(dirty||S.day%30===0){window.__nC=(window.__nC||0)+1;real();}};try{dayTick();}finally{compute=real;}};
     window.__year=()=>({y:Math.round(S.day/360),spent:S.pie.book.spent,earned:S.pie.book.earned,mo:(R.pie&&R.pie.rev)||0,cov:pieCov('short'),cust:S.biz.filter(b=>BIZ_T[b.type].orbit).length,dishes:S.pie.dishes.length,nC:window.__nC|0});
-    window.__gov=${gov};closeModal()`);
+    window.__gov=${gov};window.__hot={};window.__upMo=0;closeModal()`);
   if (process.env.PIE_BALANCE_DIAG) g.ev(`window.__B={};for(const k of ['pieLaunch','pieDish','pieAnt','pieLic','pieRd','pieFound','pieFactory','piePad','fixInc','pieSpatPick']){const f=ACT[k];if(!f)continue;ACT[k]=a=>{const s0=S.pie.book.spent;const r=f(a);__B[k]=(__B[k]||0)+(S.pie.book.spent-s0)/1e6;return r;};}
     {const f=pieDay;pieDay=d=>{const s0=S.pie.book.spent;f(d);__B.day=(__B.day||0)+(S.pie.book.spent-s0)/1e6;};}
     {const f=pieRdfRevoke;pieRdfRevoke=(w,avg)=>{(window.__L=window.__L||[]).push(['revoked',S.day,w.city,S.pops[w.city]?'pop':'terminals',avg.toFixed(2),Math.round(w.mo/1e6)+'M/mo',S.biz.filter(b=>b.city===w.city&&BIZ_T[b.type].orbit).length].join(' '));f(w,avg);};}

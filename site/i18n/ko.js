@@ -7788,7 +7788,7 @@
 "scenario_progress.your_score_score":"내 점수: {score}",
 "scenarios.1_6t_on_every_hop_from":"마이애미에서 마드리드까지, 리스본에서 라고스까지 모든 홉이 1.6T, 그리고 100 Gbps 처리",
 "scenarios.90_days_in_a_row_with":"90일 연속 수요의 99.5% 처리",
-"scenarios.99_reach_and_150_gbps_served":"도달률 99%, 150 Gbps 처리",
+"scenarios.99_reach_and_375_gbps_served":"도달률 99%, 375 Gbps 처리",
 "scenarios.a_path_from_cape_town_to_cairo_lagos":"케이프타운에서 카이로, 라고스, 나이로비까지 자체 네트워크 경로, 그리고 150 Gbps 처리",
 "scenarios.a_path_from_los_angeles_to":"로스앤젤레스에서 시드니까지 모든 홉이 1.6T인 경로, 로스앤젤레스에서 도쿄까지 경로, 그리고 150 Gbps 처리",
 "scenarios.a_path_from_marseille_to_singapore":"마르세유에서 싱가포르까지 경로, 그리고 아시아와 나머지 네트워크 사이 30일 연속 80 Gbps",

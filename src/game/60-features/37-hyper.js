@@ -92,7 +92,7 @@ const hsTen=()=>S.biz.filter(b=>b.type==='cloud');
 const hsSlotsUsed=c=>hsTen().filter(b=>b.rg===c).length+hsTrainSlotsAt(c);
 const hsSlotFree=()=>hsRgs().some(r=>hsSlotsUsed(r)<hsSlots(r));
 // The grid a metro has for everyone, town included (seeded, 40 to 600 MW; power itself comes later).
-const hsGridP=c=>Math.round(clamp(40+CITY[c].P*0.25+hstr('grid|'+c)%120,40,600));
+const hsGridP=c=>Math.round(clamp(40+cPop(CITY[c])*0.25+hstr('grid|'+c)%120,40,600));
 // A campus town's grid was built for its data centers (HS_SITES megawatts), while the town itself still draws what a
 // town its size does (hsTown reads hsGridP).
 const hsGrid=c=>hsCampus(c)?HS_SITES[c]:hsGridP(c);

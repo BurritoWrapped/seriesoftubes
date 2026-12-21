@@ -378,6 +378,21 @@ test('five city sizes from eyeballs: megacities are rare, outposts are huts', t 
   assert.deepEqual(errors, []);
 });
 
+// Demand follows each country's real use per person (CC_DEM), applied once to every row; sizes follow people.
+test('demand per person by country: an American city asks its country\'s multiple, its size still follows its people', t => {
+  const { ev, errors } = game(t);
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../src/game/20-world/50-cities.js'), 'utf8');
+  const row = (id) => +src.match(new RegExp(`\\{id:'${id}',[^\\n]*?,P:([\\d.]+)`))[1];
+  const k = ev("ccDem('US')");
+  assert.ok(k > 1 && ev("ccDem('DE')") === 1, 'the US uses more per person than the game assumed, Germany does not');
+  for (const id of ['nyc', 'msn']) {
+    assert.equal(ev(`CITY.${id}.P`), Math.round(row(id) * k), id);
+    assert.equal(ev(`cTier('${id}')`), ev(`ctier(${row(id)})`), `${id} is drawn for its people`);
+  }
+  assert.equal(ev('CITY.fra.P'), row('fra'), 'a country with no entry keeps its numbers');
+  assert.deepEqual(errors, []);
+});
+
 test('a city above another needs less room than one beside it: Tallinn keeps its skyline under Helsinki', t => {
   const { ev, errors } = game(t);
   // The same two cities, the same distance apart on screen: stacked they both fit, side by side the smaller is a dot.

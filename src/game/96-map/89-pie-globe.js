@@ -51,7 +51,7 @@ function pgVecs(){if(PG_LAND)return;
     for(let i=0;i<n;i++){const p=i*3,q=((i+1)%n)*3;s+=cx*(a[p+1]*a[q+2]-a[p+2]*a[q+1])+cy*(a[p+2]*a[q]-a[p]*a[q+2])+cz*(a[p]*a[q+1]-a[p+1]*a[q]);}return s>=0?PG_TURN:-PG_TURN;});
   PG_GRID=[];for(let lo=-180;lo<180;lo+=30){const a=new Float32Array(31*3);for(let j=0;j<=30;j++)pgUnit(lo,-90+j*6,a,j*3);PG_GRID.push(a);}
   for(let la=-60;la<=60;la+=30){const a=new Float32Array(61*3);for(let j=0;j<=60;j++)pgUnit(-180+j*6,la,a,j*3);PG_GRID.push(a);}
-  const cs=CITIES.filter(c=>isFinite(c.lat)&&isFinite(c.lon));PG_LIGHT={v:new Float32Array(cs.length*3),r:cs.map(c=>1.1+Math.min(1.6,(c.P||0)/400))};cs.forEach((c,i)=>pgUnit(c.lon,c.lat,PG_LIGHT.v,i*3));
+  const cs=CITIES.filter(c=>isFinite(c.lat)&&isFinite(c.lon));PG_LIGHT={v:new Float32Array(cs.length*3),r:cs.map(c=>1.1+Math.min(1.6,cPop(c)/400))};cs.forEach((c,i)=>pgUnit(c.lon,c.lat,PG_LIGHT.v,i*3));
   let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;PG_STAR=[];for(let i=0;i<140;i++)PG_STAR.push([r(),r(),r()*9]);}
 // Camera: yaw about the poles, then tilt towards the viewer. Out: d (towards the viewer), h (right), v (up).
 function pgCam(){const m=PG.m,cy=Math.cos(PG.yaw*PG_D),sy=Math.sin(PG.yaw*PG_D),ct=Math.cos(PG.tilt*PG_D),st=Math.sin(PG.tilt*PG_D);

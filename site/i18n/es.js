@@ -7786,7 +7786,7 @@
 "scenario_progress.your_score_score":"Tu puntuación: {score}",
 "scenarios.1_6t_on_every_hop_from":"1.6T en cada salto de Miami a Madrid y de Lisboa a Lagos, y 100 Gbps servidos",
 "scenarios.90_days_in_a_row_with":"90 días seguidos con el 99,5 % de la demanda servida",
-"scenarios.99_reach_and_150_gbps_served":"99 % de alcance y 150 Gbps servidos",
+"scenarios.99_reach_and_375_gbps_served":"99 % de alcance y 375 Gbps servidos",
 "scenarios.a_path_from_cape_town_to_cairo_lagos":"Un camino de Ciudad del Cabo a El Cairo, con Lagos y Nairobi también en tu red, y 150 Gbps servidos",
 "scenarios.a_path_from_los_angeles_to":"Un camino de Los Ángeles a Sídney con 1.6T en cada salto, un camino de Los Ángeles a Tokio, y 150 Gbps servidos",
 "scenarios.a_path_from_marseille_to_singapore":"Un camino de Marsella a Singapur, y 80 Gbps entre Asia y el resto de tu red durante 30 días seguidos",

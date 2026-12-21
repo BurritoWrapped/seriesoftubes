@@ -340,17 +340,17 @@ test('an old save with Australian POPs is told once that Australia changed', () 
 const PDB_FAC = fs.readdirSync(path.join(__dirname, '../src/game/20-world')).filter((f) => /city-pdb/.test(f))
   .flatMap((f) => fs.readFileSync(path.join(__dirname, '../src/game/20-world', f), 'utf8').split('\n'))
   .filter((l) => !/est\./.test(l)).map((l) => l.match(/^ ([a-z0-9]+):\[([1-9]\d*),/)).filter(Boolean).map((m) => m[1]);
-// A small city (P < 60) never sits within 300 km of a bigger city in the same country, unless it is a cable landing, a
+// A small city (under 60 by people, cPop(): a size means the same crowd everywhere) never sits within 300 km of a bigger city in the same country, unless it is a cable landing, a
 // capital, a data-center campus town (campus: there for its power and land, not its people) or a real interconnection
 // market: PeeringDB shows an exchange there (`ix`) or at least one facility (PDB_FAC).
 const crowded = (ev) => JSON.parse(ev(`JSON.stringify((()=>{const ctry=c=>c.cc||(c.br&&'BR')||(c.au&&'AU')||(c.ca&&'CA')||'land:'+c.land,out=[],fac=new Set(${JSON.stringify(PDB_FAC)});
-    for(const c of CITIES){if(c.off||c.P>=60||c.capital||c.campus||landing(c.id)||c.ix||fac.has(c.id))continue;
-      for(const o of CITIES)if(o!==c&&!o.off&&o.P>c.P&&ctry(o)===ctry(c)&&kmBetween(c.id,o.id)<300)out.push(c.id+' near '+o.id+' ('+kmBetween(c.id,o.id)+' km)');}
+    for(const c of CITIES){if(c.off||cPop(c)>=60||c.capital||c.campus||landing(c.id)||c.ix||fac.has(c.id))continue;
+      for(const o of CITIES)if(o!==c&&!o.off&&cPop(o)>cPop(c)&&ctry(o)===ctry(c)&&kmBetween(c.id,o.id)<300)out.push(c.id+' near '+o.id+' ('+kmBetween(c.id,o.id)+' km)');}
     return out;})())`));
 
 test('city density: a small town near a big city stays only as a real interconnection market', () => {
   const { ev, errors } = load();
-  assert.ok(ev("CITY.dvn.P<60&&!CITY.dvn.capital&&kmBetween('dvn','chi')<300"), 'Davenport is small and near Chicago');
+  assert.ok(ev("cPop(CITY.dvn)<60&&!CITY.dvn.capital&&kmBetween('dvn','chi')<300"), 'Davenport is small and near Chicago');
   assert.ok(!crowded(ev).some((b) => b.startsWith('dvn ')), 'the Quad Cities exchange keeps Davenport');
   ev("CITIES.push({id:'zzq',name:'Nowhere',land:'am',reg:'AM',cc:'US',st:'US-IL',P:5,ix:'',dc:'Shed',lon:-88,lat:41.6});CITY.zzq=CITIES[CITIES.length-1];CITY_LL.zzq=[-88,41.6]");
   assert.ok(crowded(ev).some((b) => b.startsWith('zzq near chi ')), 'a town with no exchange and no facility does not');
